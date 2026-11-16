@@ -1,0 +1,18 @@
+//4.2. scss/_funciones.scss — función de conversión (0,75 puntos) 
+// Importa  "sass:math"  y  crea  la  función  rem($px,  $base:  16px),  que  devuelva  la  división  de  los  $px  entre  la  $base 
+// multiplicado por 1rem. Utilízala desde estilos.scss para los títulos de portada (66px), catálogo (40px) y 
+// recomendación (50px). 
+@use 'sass:math';
+
+@function rem($px, $base: 16px){
+    @return math.div($px , $base)*1rem;
+};
+.portada-titulo{
+    font-size: rem(66px,16px);
+}
+.catalogo-titulo{
+    font-size: rem(40px,16px);
+}
+.recomendacion-titlulo{
+    font-size: rem(50px,16px);
+}
