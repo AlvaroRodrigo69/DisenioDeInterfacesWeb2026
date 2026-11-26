@@ -1,7 +1,7 @@
-@use 'variables' as v;
-@use 'mixins' as m;
-@use 'funciones' as f;
-@use 'utilidades' as u;
+@use './variables' as v;
+@use './mixins' as m;
+@use './funciones' as f;
+@use './utilidades' as u;
 
 * {
     box-sizing: border-box;
@@ -120,7 +120,7 @@ body {
     }
     &__imagen {
         position: relative;
-        background-image: url("../assets/portada.svg") center/cover no-repeat;
+        background: url("../assets/portada.svg") center/cover no-repeat;
     }
 
     &__cifras {

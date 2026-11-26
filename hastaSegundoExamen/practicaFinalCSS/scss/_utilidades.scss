@@ -1,25 +1,13 @@
 @use './variables' as vm;
 @use './mixins' as m;
-// . scss/_utilidades.scss. (1,5 puntos) 
-// 1. Placeholder 
-// Crea un placeholder llamado %etiqueta-base con las siguientes propiedades: display: inline-block, 
-// padding de 5px vertical y 10px horizontal, esquinas redondeadas de 20px y texto en negrita.  
+
  %etiqueta-base{
     display: inline-block;
     padding: 5px,10px;
     border-radius: 20px;
     font-weight: bold;
  }
-// 2. Etiquetas de dificultad (@each) 
-// Utiliza un bucle @each para recorrer el mapa $niveles, definido anteriormente en _variables.scss.  
-// Para cada elemento del mapa: 
-// • Genera  automáticamente  una  clase  .etiqueta-dificultad--nivel,  sustituyendo  nivel  por  la  clave 
-// correspondiente mediante interpolación #{}.
-// • Reutiliza los estilos del placeholder %etiqueta-base mediante @extend. 
-// • Establece el color del texto utilizando el valor correspondiente del mapa. 
-// • Aplica como color de fondo la variable $crema. 
-// • El bucle debe generar las clases .etiqueta-dificultad--facil, .etiqueta-dificultad--media y 
-// .etiqueta-dificultad--alta.
+
 @each $nivel,$color in vm.$niveles{
     .etiqueta-dificultad--#{$nivel}{
         @extend %etiqueta-base;
@@ -28,24 +16,16 @@
     }
 }
 
-// 3. Clases de espaciado (@for) 
 @for $i from 1 through 4{
     .espacio-#{$i}{
         margin-top: $i*vm.$unidad;
     }
 }
-// Utiliza un bucle @for que recorra los números del 1 al 3, ambos incluidos. 
-// • Genera automáticamente las clases .espacio-1, .espacio-2 y .espacio-3 mediante interpolación. 
-// • En  cada  clase,  establece  margin-top  multiplicando  el  número  de  la  iteración  por  la  variable 
-// $unidad. 
- 
-// 4. Botones reutilizables (@include)
+
 .accion--clara{
     @include m.accion(vm.$acento,vm.$bosque);
 }
+
 .accion--oscura{
     @include m.accion(vm.$bosque,vm.$acento);
 }
-// Crea dos clases utilizando el mixin accion($fondo, $texto) definido anteriormente: 
-// • .accion--clara: utiliza $acento como color de fondo y $bosque como color del texto. 
-// • .accion--oscura: utiliza $bosque como color de fondo y $acento como color del texto

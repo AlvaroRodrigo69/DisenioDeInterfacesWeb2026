@@ -1,10 +1,4 @@
 @use './variables' as v;
-//Crea accion($fondo, $texto):  usa los parámetros recibidos para establecer el color de fondo y texto, además 
-// aplica display: inline-block, padding 14px vertical y 20px horizontal, border-radius: 20px, borde 2px sólido 
-// transparente, texto en negrita y sin subrayado. 
-// Utiliza anidamiento con &:hover para intercambiar los colores del fondo y del texto entre ellos y mostrar un 
-// borde de color $fondo. 
-  
 
 @mixin accion($fondo, $texto){
     background-color:$fondo;
@@ -20,14 +14,11 @@
         background-color: $texto;
     }
 }
-// • Crea seccion($vertical: 88px) que aplique padding-block: $vertical. 
-// • Crea aspecto($modo) con tres condiciones:  
-// o Si modo es oscuro → fondo  de color $bosque y texto $blanco;  
-// o Si modo es claro → fondo de color $crema y texto $tinta;
-//Cualquier otro valor → @warn "Modo desconocido", fondo blanco y texto $tinta. 
+
 @mixin seccion($vertical:88px){
     padding-block: $vertical;
 }
+
 @mixin aspecto($modo){
     @if $modo==oscuro{
         background-color: v.$bosque;

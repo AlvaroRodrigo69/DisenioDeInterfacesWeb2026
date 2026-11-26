@@ -186,7 +186,7 @@ body {
 }
 .portada__imagen {
   position: relative;
-  background-image: url("../assets/portada.svg") center/cover no-repeat;
+  background: url("../assets/portada.svg") center/cover no-repeat;
 }
 .portada__cifras {
   display: flex;
